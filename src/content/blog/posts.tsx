@@ -12,6 +12,7 @@ export type Post = {
   readingTime: string;
   category: string;
   keywords: string[];
+  has80gNote?: boolean;
   keyTakeaways?: string[];
   faqs?: { q: string; a: string }[];
   body: ReactNode;
@@ -3715,6 +3716,7 @@ export const posts: Post[] = [
   ...decemberPosts,
   {
     slug: "how-to-donate-to-an-ngo-in-india-80g-tax-deduction",
+    has80gNote: true,
     title: "How to donate to an NGO in India and claim your 80G tax deduction",
     description:
       "A step-by-step guide for Indian donors on how to donate to a 12A and 80G registered NGO, get a valid receipt, claim the Section 80G deduction on your income tax return, and avoid the common mistakes that void the deduction.",
@@ -3778,6 +3780,7 @@ export const posts: Post[] = [
   },
   {
     slug: "how-to-choose-trustworthy-ngo-india-donor-checklist",
+    has80gNote: true,
     title: "How to choose a trustworthy NGO in India: a donor's checklist",
     description:
       "A verification checklist for individual and corporate donors on how to identify a trustworthy NGO in India: 12A, 80G, CSR-1, FCRA, audited financials, and where to cross verify each registration on the Income Tax Department and MCA portals.",
@@ -3809,6 +3812,7 @@ export const posts: Post[] = [
   },
   {
     slug: "ngos-in-delhi-water-clean-air-children-welfare",
+    has80gNote: true,
     title:
       "NGOs in Delhi working on water, clean air, and children's welfare: how to pick one to fund",
     description:
@@ -3944,6 +3948,7 @@ export const posts: Post[] = [
   },
   {
     slug: "how-to-give-better-india-serious-donor-guide",
+    has80gNote: true,
     title:
       "How to give better in India: a serious donor's guide to compounding your impact",
     description:
