@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Arrow, Button, Container, Eyebrow, PageHero, SectionHeading } from "@/components/ui";
+import { TaxNote } from "@/components/tax-note";
 import { articleLd, breadcrumbLd, faqLd, JsonLd, pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 
@@ -17,7 +18,7 @@ export const metadata: Metadata = pageMeta({
 const inlineFaqs = [
   {
     q: "What is an 80G registered NGO?",
-    a: "An 80G registered NGO is one that has been certified by the Income Tax Department under Section 80G of the Income Tax Act, 1961. Donations to an 80G registered NGO are eligible for tax deduction in the hands of Indian donors. The certificate carries a URN (Unique Registration Number) that must appear on every 80G receipt issued after April 2021.",
+    a: "An 80G registered NGO is one that has been certified by the Income Tax Department under Section 80G of the Income Tax Act, 1961. Since 1 April 2026 the donor's deduction is in Section 133 of the Income-tax Act, 2025, and existing 80G approvals carry over until they expire. Donors can claim it only under the old tax regime, and the certificate they need is Form 114.",
   },
   {
     q: "What is CSR-1 registration and why does it matter?",
@@ -25,7 +26,7 @@ const inlineFaqs = [
   },
   {
     q: "What is 12A registration?",
-    a: "Section 12A of the Income Tax Act, 1961 exempts a charitable organisation's income from tax. It is the foundational registration for any NGO in India: without 12A, the organisation cannot obtain 80G, and its own income is taxable at slab rates.",
+    a: "Section 12A of the Income Tax Act, 1961 is the registration that exempts a charitable organisation's income from tax. Under the Income-tax Act, 2025 new registrations are made under Section 332, and existing 12A and 12AB registrations continue until they expire.",
   },
   {
     q: "What is FCRA?",
@@ -97,6 +98,7 @@ const sections = [
     title: "Registrations that matter: 12A, 80G, CSR-1, FCRA",
     body: (
       <>
+        <TaxNote />
         <p>
           Four registrations do most of the work of establishing an Indian NGO's
           legitimacy. They are worth knowing by name.
@@ -109,7 +111,7 @@ const sections = [
         </p>
         <p>
           <strong>Section 80G</strong> makes donations to the NGO tax deductible for
-          Indian donors. The 80G certificate carries a URN, a sixteen character code
+          donors who have opted for the old tax regime. The 80G certificate carries a URN, a sixteen character code
           that must appear on the receipt for the deduction to be claimed. Any NGO
           that cannot produce its 80G URN should not be issuing receipts.
         </p>

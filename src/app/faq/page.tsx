@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Container, PageHero } from "@/components/ui";
+import { TaxNote } from "@/components/tax-note";
 import { breadcrumbLd, faqLd, JsonLd, pageMeta } from "@/lib/seo";
 import { site, upi } from "@/lib/site";
 
@@ -25,7 +26,7 @@ const groups: { heading: string; note?: string; faqs: { q: string; a: string }[]
       },
       {
         q: "Is Nikhaar Foundation a registered NGO in India?",
-        a: `Yes. Nikhaar Foundation is registered under Section 12A of the Income Tax Act, 1961, which confirms its charitable status; under Section 80G, which makes donations tax deductible for Indian donors; and under CSR-1 with the Ministry of Corporate Affairs, registration number ${site.csrNumber}, which lets companies route mandated CSR spending to us.`,
+        a: `Yes. Nikhaar Foundation is registered under Section 12A of the Income Tax Act, 1961, which confirms its charitable status; under Section 80G, which lets donors under the old tax regime claim a deduction (now Section 133 of the Income-tax Act, 2025); and under CSR-1 with the Ministry of Corporate Affairs, registration number ${site.csrNumber}, which lets companies route mandated CSR spending to us.`,
       },
       {
         q: "Who founded Nikhaar Foundation?",
@@ -38,15 +39,15 @@ const groups: { heading: string; note?: string; faqs: { q: string; a: string }[]
     faqs: [
       {
         q: "Can I claim a tax deduction on my donation?",
-        a: `Yes. Nikhaar Foundation is registered under Section 80G of the Income Tax Act, 1961, so donations from Indian taxpayers are eligible for deduction. Our 80G URN is ${site.urn80g} and our PAN is ${site.pan}, both of which appear on the receipt.`,
+        a: `Yes, if you file under the old tax regime. The deduction is now in Section 133 of the Income-tax Act, 2025, which replaced Section 80G for donations made from 1 April 2026. It is not available under the default new regime. Approvals given under 80G carry over until they expire. Our 80G number is ${site.urn80g} and our PAN is ${site.pan}.`,
       },
       {
         q: "How do I donate?",
         a: `The fastest way is UPI, to ${upi.id}. You can also transfer by NEFT or IMPS to our IndusInd Bank current account. The QR code, account number and IFSC are on the donate page.`,
       },
       {
-        q: "How do I receive my 80G receipt?",
-        a: `Email the transaction reference and your full name, PAN, and address to ${site.email} after paying. We then email your 80G receipt, carrying our 80G URN ${site.urn80g}.`,
+        q: "How do I receive my 80G receipt or certificate?",
+        a: `Email the transaction reference and your full name, PAN, and address to ${site.email} after paying. For donations made from 1 April 2026, the certificate you need for your tax return is Form 114, which replaced Form 10BE.`,
       },
       {
         q: "Can I set up a recurring donation?",
@@ -113,7 +114,7 @@ const groups: { heading: string; note?: string; faqs: { q: string; a: string }[]
       },
       {
         q: "How is Nikhaar Foundation funded?",
-        a: "Through a combination of individual donations from Indian taxpayers claiming Section 80G deduction and, where scoped project proposals fit, corporate CSR contributions under CSR-1.",
+        a: "Through a combination of individual donations from Indian taxpayers and, where scoped project proposals fit, corporate CSR contributions under CSR-1.",
       },
       {
         q: "How can I help without donating?",
@@ -140,6 +141,7 @@ export default function FaqPage() {
             {groups.map((group) => (
               <div key={group.heading}>
                 <h2 className="display text-[2rem] lg:text-[2.75rem]">{group.heading}</h2>
+                {group.heading === "Donations and 80G" ? <TaxNote className="mt-8" /> : null}
                 <div className="mt-10 divide-y divide-line border-y border-line">
                   {group.faqs.map((f) => (
                     <details key={f.q} className="group py-6">

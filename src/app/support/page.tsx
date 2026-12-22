@@ -38,7 +38,7 @@ const uses: { title: string; amount?: string; body: string }[] = [
 const faqs = [
   {
     q: "Is my donation tax deductible?",
-    a: "Yes. Nikhaar Foundation is registered under Section 80G of the Income Tax Act, 1961, so donations from Indian taxpayers are eligible for deduction. We issue a receipt for every contribution.",
+    a: "Yes, if you file under the old tax regime. The deduction is in Section 133 of the Income-tax Act, 2025, which replaced Section 80G for donations made from 1 April 2026. It is not available under the default new regime.",
   },
   {
     q: "Can our company route CSR funds to Nikhaar Foundation?",
@@ -78,7 +78,7 @@ export default function SupportPage() {
       <PageHero
         eyebrow="Donate"
         title="Give to water, clean air and children."
-        lead="Pay by UPI or bank transfer. Donations are eligible for deduction under Section 80G of the Income Tax Act."
+        lead="Pay by UPI or bank transfer. Donations are tax deductible under Section 133 (formerly 80G) if you file under the old regime."
       />
 
       <DonationDetails />

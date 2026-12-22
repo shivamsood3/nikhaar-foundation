@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Container, Eyebrow, PageHero } from "@/components/ui";
 import { Prose } from "@/components/prose";
 import { ShareBar } from "@/components/share-bar";
+import { TaxNote } from "@/components/tax-note";
 import { StickyDonateCTA } from "@/components/sticky-donate-cta";
 import {
   articleLd,
@@ -79,20 +80,7 @@ export default async function BlogPostPage(props: PageProps<"/blog/[slug]">) {
       <section className="border-b border-line bg-white">
         <Container className="py-20 lg:py-24">
           <article className="max-w-3xl lg:ml-[16.666%]">
-            {post.has80gNote ? (
-              <p className="mb-10 max-w-2xl border-t-4 border-wall pt-4 text-lg leading-relaxed">
-                <strong className="font-semibold">Tax update, December 2026:</strong> for
-                donations made from 1 April 2026, Section 80G is now Section 133 of the
-                Income-tax Act, 2025. You can claim the deduction only under the old tax
-                regime, and the donor certificate is now Form 114.{" "}
-                <Link
-                  href="/blog/section-133-replaces-80g-donation-tax-deduction-2026"
-                  className="font-semibold text-pump underline decoration-wall decoration-2 underline-offset-4"
-                >
-                  Read what changed
-                </Link>
-              </p>
-            ) : null}
+            {post.has80gNote ? <TaxNote className="mb-10" /> : null}
 
             {post.keyTakeaways?.length ? (
               <aside className="mb-14 max-w-2xl bg-wall-pale p-7 lg:p-9">
