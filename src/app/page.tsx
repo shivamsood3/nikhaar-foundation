@@ -17,9 +17,9 @@ export const metadata: Metadata = pageMeta({
 });
 
 const reading = [
-  "how-to-donate-to-an-ngo-in-india-80g-tax-deduction",
+  "section-133-replaces-80g-donation-tax-deduction-2026",
+  "unspent-csr-funds-31-march-deadline-guide",
   "how-to-pick-csr-implementing-agency-india",
-  "csr-rules-india-section-135-schedule-vii-csr-2-guide",
 ].flatMap((slug) => getPost(slug) ?? []);
 
 export default function Home() {

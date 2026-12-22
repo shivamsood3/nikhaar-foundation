@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { decemberPosts } from "./december-2026";
 
 export type Post = {
   slug: string;
@@ -3711,6 +3712,7 @@ const EducationCsrProjectsFaqs = [
 ];
 
 export const posts: Post[] = [
+  ...decemberPosts,
   {
     slug: "how-to-donate-to-an-ngo-in-india-80g-tax-deduction",
     title: "How to donate to an NGO in India and claim your 80G tax deduction",

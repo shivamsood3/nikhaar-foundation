@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { CopyButton } from "./copy-button";
 import { Container } from "./ui";
 import { bank, site, upi } from "@/lib/site";
@@ -74,7 +75,14 @@ export function DonationDetails() {
             </a>{" "}
             with the transaction reference and your full name, PAN and address. Your
             receipt will carry our PAN, {site.pan}, and 80G registration,{" "}
-            {site.urn80g}.
+            {site.urn80g}. Section 80G is now Section 133, and the deduction needs the
+            old tax regime.{" "}
+            <Link
+              href="/blog/section-133-replaces-80g-donation-tax-deduction-2026"
+              className="font-semibold underline decoration-2 underline-offset-4"
+            >
+              How it works
+            </Link>
           </p>
         </Container>
       </div>

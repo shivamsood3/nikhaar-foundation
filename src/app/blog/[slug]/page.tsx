@@ -51,7 +51,10 @@ export default async function BlogPostPage(props: PageProps<"/blog/[slug]">) {
   const post = getPost(slug);
   if (!post) notFound();
 
-  const related = posts.filter((p) => p.slug !== slug).slice(0, 2);
+  const related = [
+    ...posts.filter((p) => p.slug !== slug && p.category === post.category),
+    ...posts.filter((p) => p.category !== post.category),
+  ].slice(0, 2);
 
   const fmt = (iso: string) =>
     new Date(iso).toLocaleDateString("en-IN", {

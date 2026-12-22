@@ -41,6 +41,10 @@ const blogLd = {
   })),
 };
 
+const newestFirst = [...posts].sort((a, b) =>
+  b.datePublished.localeCompare(a.datePublished),
+);
+
 export default function BlogIndex() {
   return (
     <>
@@ -53,7 +57,7 @@ export default function BlogIndex() {
       <section className="border-b border-line bg-white">
         <Container className="py-20 lg:py-24">
           <ul className="divide-y divide-line border-y border-line">
-            {posts.map((post) => (
+            {newestFirst.map((post) => (
               <li key={post.slug}>
                 <Link
                   href={`/blog/${post.slug}`}
