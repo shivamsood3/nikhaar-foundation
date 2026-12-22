@@ -96,7 +96,7 @@ export function organizationLd() {
     name: site.name,
     alternateName: "Nikhaar Foundation India",
     url: site.url,
-    logo: `${site.url}/icon.png`,
+    logo: `${site.url}/icon`,
     email: site.email,
     description: site.description,
     foundingLocation: { "@type": "Place", name: "Delhi, India" },
@@ -112,7 +112,6 @@ export function organizationLd() {
       "Community welfare",
       "Corporate Social Responsibility in India",
     ],
-    nonprofitStatus: "Nonprofit501c3",
     identifier: [
       { "@type": "PropertyValue", propertyID: "CSR Registration Number", value: site.csrNumber },
       { "@type": "PropertyValue", propertyID: "PAN", value: site.pan },

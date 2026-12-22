@@ -9,23 +9,21 @@ export function Container({
   className?: string;
 }) {
   return (
-    <div className={`mx-auto w-full max-w-6xl px-6 lg:px-10 ${className}`}>{children}</div>
+    <div className={`mx-auto w-full max-w-[82rem] px-5 sm:px-8 lg:px-12 ${className}`}>
+      {children}
+    </div>
   );
 }
 
 export function Eyebrow({
   children,
-  tone = "teal",
+  tone = "dark",
 }: {
   children: ReactNode;
-  tone?: "teal" | "light";
+  tone?: "dark" | "light";
 }) {
   return (
-    <p
-      className={`eyebrow ${tone === "light" ? "text-teal-light/80" : "text-teal"}`}
-    >
-      {children}
-    </p>
+    <p className={`eyebrow ${tone === "light" ? "text-wall" : "text-pump"}`}>{children}</p>
   );
 }
 
@@ -34,21 +32,17 @@ export function SectionHeading({
   title,
   lead,
   tone = "dark",
-  align = "left",
 }: {
   eyebrow?: string;
   title: string;
   lead?: string;
   tone?: "dark" | "light";
-  align?: "left" | "center";
 }) {
   return (
-    <div
-      className={`max-w-2xl ${align === "center" ? "mx-auto text-center" : ""}`}
-    >
-      {eyebrow ? <Eyebrow tone={tone === "light" ? "light" : "teal"}>{eyebrow}</Eyebrow> : null}
+    <div className="max-w-3xl">
+      {eyebrow ? <Eyebrow tone={tone}>{eyebrow}</Eyebrow> : null}
       <h2
-        className={`display mt-4 text-3xl sm:text-4xl lg:text-[2.75rem] ${
+        className={`display mt-3 text-[2rem] sm:text-[2.5rem] lg:text-[3.125rem] ${
           tone === "light" ? "text-white" : "text-ink"
         }`}
       >
@@ -56,8 +50,8 @@ export function SectionHeading({
       </h2>
       {lead ? (
         <p
-          className={`mt-5 text-lg leading-relaxed ${
-            tone === "light" ? "text-white/70" : "text-ink-soft"
+          className={`mt-5 max-w-2xl text-lg leading-relaxed ${
+            tone === "light" ? "text-white/80" : "text-ink-soft"
           }`}
         >
           {lead}
@@ -68,7 +62,7 @@ export function SectionHeading({
 }
 
 type ButtonProps = ComponentProps<typeof Link> & {
-  variant?: "primary" | "secondary" | "ghost";
+  variant?: "primary" | "secondary" | "ghost" | "wall";
 };
 
 export function Button({
@@ -77,15 +71,17 @@ export function Button({
   children,
   ...props
 }: ButtonProps) {
-  const base =
-    "inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold tracking-tight transition-colors duration-200";
   const variants = {
-    primary: "bg-teal text-white hover:bg-teal-deep",
-    secondary: "bg-white text-ink ring-1 ring-line hover:bg-sand-deep",
-    ghost: "text-white ring-1 ring-white/30 hover:bg-white/10",
+    primary: "bg-ink text-white hover:bg-pump",
+    secondary: "text-ink ring-2 ring-inset ring-ink hover:bg-ink hover:text-white",
+    ghost: "text-white ring-2 ring-inset ring-white hover:bg-white hover:text-well",
+    wall: "bg-wall text-ink hover:bg-white",
   };
   return (
-    <Link className={`${base} ${variants[variant]} ${className}`} {...props}>
+    <Link
+      className={`group/btn inline-flex min-h-12 items-center justify-center gap-2.5 rounded-md px-6 py-3 text-[1.0625rem] font-semibold transition-colors duration-200 ${variants[variant]} ${className}`}
+      {...props}
+    >
       {children}
     </Link>
   );
@@ -97,12 +93,12 @@ export function Arrow({ className = "" }: { className?: string }) {
       viewBox="0 0 16 16"
       fill="none"
       aria-hidden="true"
-      className={`h-4 w-4 ${className}`}
+      className={`h-4 w-4 transition-transform duration-200 group-hover/btn:translate-x-1 ${className}`}
     >
       <path
-        d="M3 8h10m0 0-4-4m4 4-4 4"
+        d="M2.5 8h11m0 0L9 3.500M13.5 8 9 12.5"
         stroke="currentColor"
-        strokeWidth="1.5"
+        strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
@@ -114,21 +110,27 @@ export function PageHero({
   eyebrow,
   title,
   lead,
+  size = "lg",
 }: {
   eyebrow: string;
   title: string;
   lead: string;
+  size?: "lg" | "article";
 }) {
   return (
-    <section className="border-b border-line bg-sand-deep/60">
-      <Container className="py-20 lg:py-28">
-        <Eyebrow>{eyebrow}</Eyebrow>
-        <h1 className="display mt-5 max-w-4xl text-4xl sm:text-5xl lg:text-6xl">
+    <section className="bg-wall">
+      <Container className="pt-10 pb-14 lg:pt-16 lg:pb-20">
+        <p className="eyebrow">{eyebrow}</p>
+        <h1
+          className={`display mt-4 max-w-5xl ${
+            size === "article"
+              ? "text-[2.125rem] sm:text-5xl lg:text-[3.5rem]"
+              : "text-[2.5rem] sm:text-6xl lg:text-[4.5rem]"
+          }`}
+        >
           {title}
         </h1>
-        <p className="mt-7 max-w-2xl text-lg leading-relaxed text-ink-soft lg:text-xl">
-          {lead}
-        </p>
+        <p className="mt-6 max-w-2xl text-lg leading-relaxed lg:text-xl">{lead}</p>
       </Container>
     </section>
   );

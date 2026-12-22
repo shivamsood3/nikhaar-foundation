@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { Arrow, Button, Container, Eyebrow, PageHero, SectionHeading } from "@/components/ui";
+import { Arrow, Button, Container, PageHero, SectionHeading } from "@/components/ui";
 import { DonationDetails } from "@/components/donation-details";
-import { compliance, site } from "@/lib/site";
+import { site } from "@/lib/site";
 
 import { breadcrumbLd, JsonLd, pageMeta } from "@/lib/seo";
 
@@ -19,7 +19,7 @@ export const metadata: Metadata = pageMeta({
 const uses: { title: string; amount?: string; body: string }[] = [
   {
     title: "A community water pump",
-    body: "Funds the survey, the pump, the installation, and the handover to residents. This is the single highest leverage thing we do, and it is what put water at the doorstep of 3,000 people in Kasturba Nagar.",
+    body: "Funds the survey, the pump, the installation, and the handover to residents. This is what brought water to the doorstep of around 3,000 people in Kasturba Nagar.",
   },
   {
     title: "A children’s education and welfare drive",
@@ -76,73 +76,20 @@ export default function SupportPage() {
   return (
     <>
       <PageHero
-        eyebrow="Support our work"
-        title="Give once, give regularly, or route your company’s CSR here."
-        lead="Nikhaar Foundation is 12A and 80G registered and holds CSR-1 registration. Individual donations carry a tax benefit, companies can meet their CSR obligation through us, and both are told exactly where the money went."
+        eyebrow="Donate"
+        title="Give to water, clean air and children."
+        lead="Pay by UPI or bank transfer. Donations are eligible for deduction under Section 80G of the Income Tax Act."
       />
 
-      {/* Two paths */}
-      <section className="border-b border-line bg-white">
-        <Container className="py-20 lg:py-24">
-          <div className="grid gap-8 lg:grid-cols-2">
-            <div className="flex flex-col rounded-2xl bg-sand p-8 ring-1 ring-line lg:p-10">
-              <Eyebrow>For individuals</Eyebrow>
-              <h2 className="display mt-4 text-3xl">Make a donation</h2>
-              <p className="mt-5 flex-1 leading-relaxed text-ink-soft">
-                Any amount is useful, and regular giving is more useful still, because
-                it lets us commit to work before the money is in hand. Every donation
-                is receipted and eligible for deduction under Section 80G.
-              </p>
-              <p className="mt-5 leading-relaxed text-ink-soft">
-                Bank transfer, UPI, and full 80G receipting details are just below.
-              </p>
-              <div className="mt-8">
-                <Button href="#donate">
-                  Donate now <Arrow />
-                </Button>
-              </div>
-            </div>
-
-            <div
-              id="csr"
-              className="flex scroll-mt-24 flex-col rounded-2xl bg-teal-deep p-8 text-white lg:p-10"
-            >
-              <Eyebrow tone="light">For companies</Eyebrow>
-              <h2 className="display mt-4 text-3xl text-white">
-                CSR partnerships
-              </h2>
-              <p className="mt-5 flex-1 leading-relaxed text-white/70">
-                We are CSR-1 registered under {site.csrNumber}, which means your
-                company can count contributions to Nikhaar Foundation toward its
-                mandated CSR spending under Section 135 of the Companies Act.
-              </p>
-              <p className="mt-5 leading-relaxed text-white/70">
-                We will provide a costed project proposal, all statutory documents for
-                your CSR committee, and a written utilisation report at the end.
-              </p>
-              <div className="mt-8">
-                <Button
-                  href={`mailto:${site.email}?subject=CSR%20partnership%20enquiry`}
-                  variant="ghost"
-                >
-                  Discuss a partnership <Arrow />
-                </Button>
-              </div>
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      {/* Donation details */}
       <DonationDetails />
 
       {/* What funding buys */}
       <section className="border-b border-line">
-        <Container className="py-20 lg:py-28">
+        <Container className="py-16 lg:py-24">
           <SectionHeading
             eyebrow="Where the money goes"
             title="What a contribution to Nikhaar actually buys."
-            lead="We are a lean operation. There is very little between a donation arriving and it turning into work on a street in Delhi."
+            lead="These are the kinds of work a contribution goes towards."
           />
           <div className="mt-16 grid gap-x-14 gap-y-12 md:grid-cols-2">
             {uses.map((use) => (
@@ -150,19 +97,19 @@ export default function SupportPage() {
                 <div className="flex flex-wrap items-baseline justify-between gap-3">
                   <h3 className="text-lg font-semibold text-ink">{use.title}</h3>
                   {use.amount ? (
-                    <span className="display text-xl text-teal">{use.amount}</span>
+                    <span className="display text-xl text-pump">{use.amount}</span>
                   ) : null}
                 </div>
                 <p className="mt-3 leading-relaxed text-ink-soft">{use.body}</p>
               </div>
             ))}
           </div>
-          <p className="mt-12 max-w-2xl text-sm leading-relaxed text-ink-muted">
+          <p className="mt-12 max-w-2xl text-base leading-relaxed text-ink-muted">
             For a costed breakdown of any of the above, including materials, labour,
             and the number of people served, write to{" "}
             <a
               href={`mailto:${site.email}`}
-              className="text-teal underline underline-offset-4"
+              className="text-pump underline underline-offset-4"
             >
               {site.email}
             </a>
@@ -171,25 +118,29 @@ export default function SupportPage() {
         </Container>
       </section>
 
-      {/* Compliance strip */}
-      <section className="border-b border-line bg-white">
-        <Container className="py-16 lg:py-20">
-          <div className="grid gap-10 md:grid-cols-3">
-            {compliance.map((c) => (
-              <div key={c.label}>
-                <p className="display text-2xl text-teal">{c.label}</p>
-                <p className="mt-3 text-sm leading-relaxed text-ink-soft">
-                  {c.detail}
-                </p>
-              </div>
-            ))}
+      <section id="csr" className="scroll-mt-20 bg-ink text-white">
+        <Container className="grid items-end gap-x-16 gap-y-8 py-16 lg:grid-cols-[1.4fr_1fr] lg:py-24">
+          <div>
+            <h2 className="display text-[2.25rem] lg:text-[3.5rem]">
+              Giving on behalf of a company?
+            </h2>
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/85">
+              We are CSR-1 registered with the Ministry of Corporate Affairs under{" "}
+              {site.csrNumber}, so your company can route CSR spending under Section
+              135 to our programmes.
+            </p>
+          </div>
+          <div className="lg:justify-self-end">
+            <Button href="/csr" variant="wall">
+              How a partnership works <Arrow />
+            </Button>
           </div>
         </Container>
       </section>
 
       {/* FAQ */}
-      <section className="bg-sand-deep/50">
-        <Container className="py-20 lg:py-28">
+      <section className="bg-white">
+        <Container className="py-16 lg:py-24">
           <SectionHeading eyebrow="Questions" title="Before you give." />
           <div className="mt-14 divide-y divide-line border-y border-line">
             {faqs.map((f) => (
@@ -197,7 +148,7 @@ export default function SupportPage() {
                 <summary className="flex cursor-pointer list-none items-start justify-between gap-6 text-lg font-medium text-ink marker:content-['']">
                   {f.q}
                   <span
-                    className="mt-1.5 shrink-0 text-teal transition-transform duration-200 group-open:rotate-45"
+                    className="mt-1.5 shrink-0 text-pump transition-transform duration-200 group-open:rotate-45"
                     aria-hidden
                   >
                     <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none">

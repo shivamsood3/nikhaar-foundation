@@ -118,8 +118,8 @@ export function ShareBar({
   ];
 
   return (
-    <div className="my-10 flex flex-wrap items-center gap-3 rounded-2xl bg-sand p-4 ring-1 ring-line">
-      <span className="eyebrow pl-2 text-ink-muted">Share</span>
+    <div className="my-10 flex flex-wrap items-center gap-3 border-y border-line py-5">
+      <span className="eyebrow pr-2">Share</span>
       <div className="flex flex-wrap items-center gap-2">
         {items.map((item) => (
           <a
@@ -128,7 +128,7 @@ export function ShareBar({
             target={item.href.startsWith("mailto:") ? undefined : "_blank"}
             rel="noopener noreferrer"
             aria-label={item.label}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white text-ink-soft ring-1 ring-line transition-colors hover:text-teal"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-md ring-2 ring-inset ring-ink transition-colors hover:bg-ink hover:text-white"
           >
             {item.svg}
           </a>

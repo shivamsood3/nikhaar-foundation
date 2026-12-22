@@ -15,7 +15,7 @@ export default async function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "linear-gradient(135deg,#0d5c55 0%,#08403b 100%)",
+          background: "#f6c42c",
           borderRadius: 42,
         }}
       >
@@ -28,11 +28,11 @@ export default async function Icon() {
         >
           <path
             d="M16 3c5.5 6.2 8.6 10.8 8.6 15A8.6 8.6 0 0 1 16 26.6 8.6 8.6 0 0 1 7.4 18C7.4 13.8 10.5 9.2 16 3Z"
-            fill="#ffffff"
+            fill="#155a9c"
           />
           <path
             d="M12 18.4a4 4 0 0 0 4 4"
-            stroke="#0d5c55"
+            stroke="#ffffff"
             strokeWidth="1.8"
             strokeLinecap="round"
             fill="none"

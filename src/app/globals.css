@@ -1,53 +1,49 @@
 @import "tailwindcss";
 
 @theme {
-  /* Neutrals */
-  --color-ink: #0e1a19;
-  --color-ink-soft: #3d4b49;
-  --color-ink-muted: #6b7a78;
-  --color-sand: #f7f4ed;
-  --color-sand-deep: #efeade;
-  --color-line: #e2ddd1;
+  /* Sampled from the #DefendWater wall and the Indira Gandhi Camp pump */
+  --color-wall: #f6c42c;
+  --color-wall-pale: #fdf1c9;
+  --color-pump: #155a9c;
+  --color-well: #0b3a6b;
+  --color-mist: #d8e8f6;
 
-  /* Brand */
-  --color-teal: #0d5c55;
-  --color-teal-deep: #08403b;
-  --color-teal-light: #d9ece9;
-  --color-ochre: #c07a2c;
-  --color-ochre-light: #f7ecdd;
+  --color-ink: #14231b;
+  --color-ink-soft: #3c4a42;
+  --color-ink-muted: #5d6a63;
+  --color-plaster: #f4f5f1;
+  --color-plaster-deep: #e8eae3;
+  --color-line: #d5d9cf;
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-newsreader), ui-serif, Georgia, serif;
+  --font-sans: var(--font-anek), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-anek), ui-sans-serif, system-ui, sans-serif;
+  --font-deva: var(--font-anek-deva), "Kohinoor Devanagari", sans-serif;
 }
 
 html {
-  scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--color-sand);
+  background: #fff;
   color: var(--color-ink);
   font-family: var(--font-sans);
-  font-synthesis-weight: none;
+  font-size: 1.0625rem;
   text-rendering: optimizeLegibility;
+  overflow-x: clip;
 }
 
 ::selection {
-  background: var(--color-teal);
-  color: #fff;
+  background: var(--color-ink);
+  color: var(--color-wall);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-teal);
+  outline: 3px solid currentColor;
   outline-offset: 3px;
-  border-radius: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
   *,
   *::before,
   *::after {
@@ -59,14 +55,23 @@ body {
 
 @utility display {
   font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  line-height: 1.08;
+  font-weight: 700;
+  font-stretch: 112%;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+  text-wrap: balance;
 }
 
 @utility eyebrow {
-  font-size: 0.6875rem;
+  font-size: 1rem;
   font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+/* The hero photo dissolves into the painted field on its text side. */
+@utility wall-fade {
+  mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+  @media (width >= 64rem) {
+    mask-image: linear-gradient(to right, transparent 0, #000 34%);
+  }
 }

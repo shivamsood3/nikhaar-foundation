@@ -38,8 +38,8 @@ export function StickyDonateCTA() {
       aria-label="Support Nikhaar Foundation"
       className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center px-4 pb-4 sm:pb-6"
     >
-      <div className="pointer-events-auto flex w-full max-w-2xl items-center gap-4 rounded-2xl bg-teal-deep px-5 py-3.5 text-white shadow-[0_18px_48px_-18px_rgba(8,64,59,0.65)] sm:px-6">
-        <div className="flex-1 text-sm leading-snug">
+      <div className="pointer-events-auto flex w-full max-w-2xl items-center gap-4 rounded-lg bg-ink px-5 py-3.5 text-white shadow-[0_14px_40px_-14px_rgba(20,35,27,0.7)] sm:px-6">
+        <div className="flex-1 text-base leading-snug">
           <p className="font-semibold">Fund the work behind this piece.</p>
           <p className="text-white/70">
             80G tax deductible. UPI, NEFT, or CSR partnership.
@@ -47,7 +47,7 @@ export function StickyDonateCTA() {
         </div>
         <Link
           href="/support#donate"
-          className="shrink-0 rounded-full bg-white px-4 py-2 text-xs font-semibold text-teal-deep transition-colors hover:bg-sand"
+          className="shrink-0 rounded-md bg-wall px-4 py-2.5 text-base font-semibold text-ink transition-colors hover:bg-white"
         >
           Donate
         </Link>

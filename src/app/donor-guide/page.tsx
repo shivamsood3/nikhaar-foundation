@@ -205,7 +205,7 @@ const sections = [
     title: "Six questions to ask before you send money",
     body: (
       <>
-        <ol className="list-decimal space-y-3 pl-6 marker:font-semibold marker:text-teal">
+        <ol className="list-decimal space-y-3 pl-6 marker:font-semibold marker:text-pump">
           <li>Show me the 12A, 80G, and CSR-1 certificates, and your PAN.</li>
           <li>
             Name a project you delivered in the last year, where, for how many
@@ -246,15 +246,15 @@ const sections = [
           clearest deliverable to date is a community water pump we funded, installed,
           and handed over to residents of Indira Gandhi Camp in Kasturba Nagar,
           giving roughly 3,000 people water at their doorstep. That is a bounded
-          intervention in a named place, and we can tell you exactly what it cost.
+          intervention in a named place.
         </p>
         <p>
           If that is close to what you want your giving to do, our{" "}
-          <Link href="/support" className="text-teal underline underline-offset-4">
+          <Link href="/support" className="text-pump underline underline-offset-4">
             support page
           </Link>{" "}
           has the bank and UPI details, and{" "}
-          <Link href="/impact" className="text-teal underline underline-offset-4">
+          <Link href="/impact" className="text-pump underline underline-offset-4">
             the impact page
           </Link>{" "}
           has the case study in full. If it is not, the guide above should still be
@@ -283,9 +283,8 @@ export default function DonorGuidePage() {
               <li key={s.id}>
                 <a
                   href={`#${s.id}`}
-                  className="flex items-start gap-4 rounded-xl p-3 text-ink-soft transition-colors hover:bg-sand hover:text-ink"
+                  className="flex items-start gap-4 rounded-md p-3 text-ink-soft transition-colors hover:bg-plaster hover:text-ink"
                 >
-                  <span className="display shrink-0 text-teal">{s.n}</span>
                   <span className="text-base font-medium text-ink">{s.title}</span>
                 </a>
               </li>
@@ -302,13 +301,9 @@ export default function DonorGuidePage() {
           className={`scroll-mt-24 border-b border-line ${i % 2 === 1 ? "bg-white" : ""}`}
         >
           <Container className="py-20 lg:py-24">
-            <div className="grid gap-10 lg:grid-cols-[0.75fr_2.25fr] lg:gap-14">
-              <div>
-                <p className="display text-3xl text-ochre">{s.n}</p>
-                <p className="eyebrow mt-4 text-ink-muted">Section {s.n}</p>
-              </div>
-              <div>
-                <h2 className="display text-3xl sm:text-4xl">{s.title}</h2>
+            <div className="grid gap-10 ">
+              <div className="max-w-3xl">
+                <h2 className="display text-[2rem] lg:text-[2.75rem]">{s.title}</h2>
                 <div className="mt-8 space-y-5 text-lg leading-relaxed text-ink-soft">
                   {s.body}
                 </div>
@@ -319,7 +314,7 @@ export default function DonorGuidePage() {
       ))}
 
       {/* CTA */}
-      <section className="bg-teal-deep text-white">
+      <section className="bg-well text-white">
         <Container className="py-20 lg:py-24">
           <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16">
             <SectionHeading

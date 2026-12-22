@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { Container, Eyebrow, PageHero, SectionHeading } from "@/components/ui";
+import { Container, PageHero } from "@/components/ui";
 import { breadcrumbLd, faqLd, JsonLd, pageMeta } from "@/lib/seo";
-import { site } from "@/lib/site";
+import { site, upi } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta({
   title:
@@ -42,11 +42,11 @@ const groups: { heading: string; note?: string; faqs: { q: string; a: string }[]
       },
       {
         q: "How do I donate?",
-        a: `The fastest way is UPI to ${site.email.replace("@", " at ")} or, more usefully, to the UPI ID published on our support page. You can also transfer by NEFT or IMPS to our IndusInd Bank current account. Both routes are listed at /support with copy buttons for the account number and IFSC.`,
+        a: `The fastest way is UPI, to ${upi.id}. You can also transfer by NEFT or IMPS to our IndusInd Bank current account. The QR code, account number and IFSC are on the donate page.`,
       },
       {
         q: "How do I receive my 80G receipt?",
-        a: `Email the transaction reference and your full name, PAN, and address to ${site.email} after paying. We issue a digitally signed 80G receipt, usually within two working days, carrying our 80G URN ${site.urn80g}.`,
+        a: `Email the transaction reference and your full name, PAN, and address to ${site.email} after paying. We then email your 80G receipt, carrying our 80G URN ${site.urn80g}.`,
       },
       {
         q: "Can I set up a recurring donation?",
@@ -109,7 +109,7 @@ const groups: { heading: string; note?: string; faqs: { q: string; a: string }[]
     faqs: [
       {
         q: "Can I see Nikhaar Foundation's registration certificates?",
-        a: `Yes. Copies of the 12A, 80G, and CSR-1 certificates, PAN, and audited accounts are available on request. Write to ${site.email} and we will send them.`,
+        a: `Yes. Copies of the 12A, 80G, and CSR-1 certificates, and PAN are available on request. Write to ${site.email} and we will send them.`,
       },
       {
         q: "How is Nikhaar Foundation funded?",
@@ -136,18 +136,17 @@ export default function FaqPage() {
 
       <section className="border-b border-line bg-white">
         <Container className="py-20 lg:py-24">
-          <div className="space-y-16">
+          <div className="grid gap-16 lg:gap-24">
             {groups.map((group) => (
               <div key={group.heading}>
-                <Eyebrow>{group.heading}</Eyebrow>
-                <SectionHeading title={group.heading} />
+                <h2 className="display text-[2rem] lg:text-[2.75rem]">{group.heading}</h2>
                 <div className="mt-10 divide-y divide-line border-y border-line">
                   {group.faqs.map((f) => (
                     <details key={f.q} className="group py-6">
                       <summary className="flex cursor-pointer list-none items-start justify-between gap-6 text-lg font-medium text-ink marker:content-['']">
                         {f.q}
                         <span
-                          className="mt-1.5 shrink-0 text-teal transition-transform duration-200 group-open:rotate-45"
+                          className="mt-1.5 shrink-0 text-pump transition-transform duration-200 group-open:rotate-45"
                           aria-hidden
                         >
                           <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none">

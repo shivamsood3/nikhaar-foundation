@@ -3,7 +3,7 @@ import { Button, Container } from "@/components/ui";
 export default function NotFound() {
   return (
     <Container className="py-32 text-center lg:py-40">
-      <p className="eyebrow text-teal">404</p>
+      <p className="eyebrow text-pump">404</p>
       <h1 className="display mt-5 text-4xl sm:text-5xl">
         This page is not here.
       </h1>

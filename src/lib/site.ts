@@ -23,33 +23,15 @@ export const bank = {
 
 export const upi = {
   id: "9810254606@airtel",
-  qrImage: "/images/upi-qr.jpg",
+  qrImage: "/images/upi-qr-code.png",
 } as const;
 
 export const nav = [
   { href: "/about", label: "About" },
-  { href: "/our-work", label: "Our Work" },
+  { href: "/our-work", label: "Our work" },
   { href: "/impact", label: "Impact" },
-  { href: "/faq", label: "FAQ" },
+  { href: "/csr", label: "For companies" },
   { href: "/contact", label: "Contact" },
-] as const;
-
-export const stats = [
-  {
-    value: "3,000+",
-    label: "people with water at their doorstep",
-    note: "Indira Gandhi Camp, Kasturba Nagar, after we installed a community water pump.",
-  },
-  {
-    value: "12A · 80G",
-    label: "income tax registrations",
-    note: "Individual donations to Nikhaar Foundation are eligible for tax deduction.",
-  },
-  {
-    value: "CSR-1",
-    label: "registered with the MCA",
-    note: `Registration number ${site.csrNumber}, so companies can route CSR funds to our programmes.`,
-  },
 ] as const;
 
 export type Program = {
@@ -68,13 +50,13 @@ export const programs: Program[] = [
     title: "Water conservation and access",
     short:
       "Awareness and on-ground action to protect the resource our communities can least afford to waste.",
-    body: "Delhi loses enormous volumes of water to leaks, waste, and neglected infrastructure while entire settlements queue for hours at a single tanker. We work at both ends of that problem: campaigns that make ordinary households treat water as finite, and physical installations that put a reliable supply within reach of people who have never had one.",
+    body: "Delhi loses enormous volumes of water to leaks, waste, and neglected infrastructure while many settlements go without a dependable supply. We work at both ends of that problem: campaigns that ask households to treat water as finite, and practical fixes such as the pump at Indira Gandhi Camp.",
     points: [
-      "Community water pumps installed and handed over to residents",
+      "The community water pump gifted to residents of Indira Gandhi Camp, Kasturba Nagar",
       "The #DefendWater campaign, carrying the message that water access is a basic right",
       "Everyday conservation drives built around a simple idea: every drop counts",
     ],
-    image: "/images/water-conservation.jpg",
+    image: "/images/water-conservation.webp",
     imageAlt: "A leaking tap spraying water against a wall",
   },
   {
@@ -86,9 +68,9 @@ export const programs: Program[] = [
     points: [
       "Learning support and education drives run inside the communities we serve",
       "Painting and creative competitions that give children a stage and a reason to try",
-      "Welfare basics, from essentials distribution to simply showing up consistently",
+      "The basics of a safe, dignified childhood",
     ],
-    image: "/images/childrens-welfare.jpg",
+    image: "/images/childrens-welfare.webp",
     imageAlt: "Children gathered at a Nikhaar Foundation education and welfare drive",
   },
   {
@@ -102,7 +84,7 @@ export const programs: Program[] = [
       "Neighbourhood waste collection and segregation drives",
       "Community cleanliness drives that clear litter from shared public spaces",
     ],
-    image: "/images/cracker-free-diwali.jpg",
+    image: "/images/cracker-free-diwali.webp",
     imageAlt: "The #MyRightToBreathe cracker-free Diwali campaign with the Delhi Police",
   },
   {
@@ -116,8 +98,8 @@ export const programs: Program[] = [
       "Workshops and competitions that bring residents into the work rather than at it",
       "Partnerships with the Delhi Police that give our campaigns reach and legitimacy",
     ],
-    image: "/images/water-is-a-human-right.jpg",
-    imageAlt: "Community members holding #DefendWater campaign signage",
+    image: "/images/water-is-a-human-right.webp",
+    imageAlt: "A stencil on a yellow wall of a girl carrying a bucket, with the words Water is a human right and #DefendWater",
   },
 ];
 
@@ -129,53 +111,53 @@ export type Campaign = {
 
 export const campaigns: Campaign[] = [
   {
-    image: "/images/water-conservation.jpg",
+    image: "/images/water-conservation.webp",
     tag: "Water",
     caption:
       "Every drop counts: raising awareness about water waste and the urgent need to conserve it.",
   },
   {
-    image: "/images/water-is-a-human-right.jpg",
+    image: "/images/water-is-a-human-right.webp",
     tag: "Water",
     caption:
       "Water is a human right. Our #DefendWater messaging carried into the community.",
   },
   {
-    image: "/images/water-pump-installed.jpg",
+    image: "/images/water-pump-installed.webp",
     tag: "Water",
     caption:
       "The water pump we gifted to Indira Gandhi Camp in Kasturba Nagar, bringing water door to door for around 3,000 people.",
   },
   {
-    image: "/images/water-pump-community.jpg",
+    image: "/images/water-pump-community.webp",
     tag: "Water",
     caption:
       "With residents of Indira Gandhi Camp after the pump went in. 3,000 people now have water at their doorstep.",
   },
   {
-    image: "/images/childrens-welfare.jpg",
+    image: "/images/childrens-welfare.webp",
     tag: "Children",
     caption: "A children’s education and welfare drive with kids from the community.",
   },
   {
-    image: "/images/painting-competition.jpg",
+    image: "/images/painting-competition.webp",
     tag: "Children",
     caption:
       "Awarding young talent at a painting competition held in association with the Delhi Police.",
   },
   {
-    image: "/images/cracker-free-diwali.jpg",
+    image: "/images/cracker-free-diwali.webp",
     tag: "Clean air",
     caption:
       "The #MyRightToBreathe cracker-free Diwali campaign, run with the Delhi Police.",
   },
   {
-    image: "/images/waste-segregation.jpg",
+    image: "/images/waste-segregation.webp",
     tag: "Environment",
     caption: "A neighbourhood waste collection and segregation drive.",
   },
   {
-    image: "/images/cleanliness-drive.jpg",
+    image: "/images/cleanliness-drive.webp",
     tag: "Environment",
     caption: "A community cleanliness drive, clearing litter from shared spaces.",
   },

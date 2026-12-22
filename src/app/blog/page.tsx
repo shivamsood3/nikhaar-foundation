@@ -60,8 +60,8 @@ export default function BlogIndex() {
                   className="group grid gap-6 py-8 lg:grid-cols-[180px_1fr_180px] lg:items-baseline"
                 >
                   <div>
-                    <p className="eyebrow text-teal">{post.category}</p>
-                    <p className="mt-2 text-xs text-ink-muted">
+                    <p className="eyebrow text-pump">{post.category}</p>
+                    <p className="mt-2 text-base text-ink-muted">
                       {new Date(post.datePublished).toLocaleDateString("en-IN", {
                         year: "numeric",
                         month: "long",
@@ -71,7 +71,7 @@ export default function BlogIndex() {
                   </div>
 
                   <div>
-                    <h2 className="display text-2xl leading-snug text-ink transition-colors group-hover:text-teal sm:text-[1.65rem]">
+                    <h2 className="display text-2xl leading-snug text-ink transition-colors group-hover:text-pump sm:text-[1.65rem]">
                       {post.title}
                     </h2>
                     <p className="mt-3 max-w-2xl leading-relaxed text-ink-soft">
@@ -79,7 +79,7 @@ export default function BlogIndex() {
                     </p>
                   </div>
 
-                  <p className="text-sm text-ink-muted lg:text-right">
+                  <p className="text-base text-ink-muted lg:text-right">
                     {post.readingTime}
                   </p>
                 </Link>

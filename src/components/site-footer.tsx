@@ -5,70 +5,41 @@ import { site } from "@/lib/site";
 
 const columns = [
   {
-    title: "Organisation",
+    title: "Foundation",
     links: [
-      { href: "/about", label: "About us" },
+      { href: "/about", label: "About" },
       { href: "/our-work", label: "Our work" },
       { href: "/impact", label: "Impact" },
+      { href: "/contact", label: "Contact" },
     ],
   },
   {
-    title: "Get involved",
+    title: "Give",
     links: [
       { href: "/support", label: "Donate" },
       { href: "/csr", label: "CSR partnerships" },
-      { href: "/contact", label: "Contact us" },
+      { href: "/faq", label: "FAQ" },
     ],
   },
   {
-    title: "For donors",
+    title: "Read",
     links: [
       { href: "/blog", label: "Blog" },
-      { href: "/donor-guide", label: "A donor's guide" },
-      { href: "/faq", label: "FAQ" },
+      { href: "/donor-guide", label: "Donor’s guide" },
     ],
   },
 ];
 
 export function SiteFooter() {
   return (
-    <footer className="bg-teal-deep text-white">
-      <Container className="py-16 lg:py-20">
-        <div className="grid gap-12 lg:grid-cols-[1.3fr_0.9fr_0.9fr_0.9fr_1.1fr]">
-          <div>
+    <footer className="overflow-hidden bg-well text-white">
+      <Container className="pt-16 lg:pt-20">
+        <div className="grid grid-cols-2 gap-x-8 gap-y-12 lg:grid-cols-[1.8fr_1fr_1fr_1fr]">
+          <div className="col-span-2 lg:col-span-1">
             <Logo tone="light" />
-            <p className="mt-6 max-w-xs text-sm leading-relaxed text-white/60">
-              Water conservation, clean air, and the education and welfare of
-              children. Quietly, and close to the ground.
-            </p>
-          </div>
-
-          {columns.map((col) => (
-            <div key={col.title}>
-              <h3 className="eyebrow text-white/45">{col.title}</h3>
-              <ul className="mt-5 space-y-3">
-                {col.links.map((link) => (
-                  <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      className="text-sm text-white/80 transition-colors hover:text-white"
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-
-          <div>
-            <h3 className="eyebrow text-white/45">Reach us</h3>
-            <ul className="mt-5 space-y-3 text-sm">
+            <ul className="mt-7 space-y-2 text-lg">
               <li>
-                <a
-                  href={`mailto:${site.email}`}
-                  className="text-white/80 transition-colors hover:text-white"
-                >
+                <a href={`mailto:${site.email}`} className="hover:text-wall">
                   {site.email}
                 </a>
               </li>
@@ -77,27 +48,45 @@ export function SiteFooter() {
                   href={site.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-white/80 transition-colors hover:text-white"
+                  className="hover:text-wall"
                 >
-                  Instagram {site.instagramHandle}
+                  Instagram
                 </a>
               </li>
             </ul>
           </div>
+          {columns.map((col) => (
+            <div key={col.title}>
+              <h3 className="font-semibold text-wall">{col.title}</h3>
+              <ul className="mt-3">
+                {col.links.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      className="block py-1.5 text-lg hover:text-wall"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
 
-        <div className="mt-14 border-t border-white/12 pt-8">
-          <p className="max-w-3xl text-xs leading-relaxed text-white/50">
-            Nikhaar Foundation is registered under Section 12A and Section 80G of
-            the Income Tax Act, 1961. CSR Registration Number {site.csrNumber},
-            Ministry of Corporate Affairs. Donations made to the foundation are
-            eligible for tax deduction under Section 80G.
-          </p>
-          <p className="mt-6 text-xs text-white/40">
-            © {new Date().getFullYear()} Nikhaar Foundation. All rights reserved.
-          </p>
-        </div>
+        <p className="mt-14 max-w-3xl text-base leading-relaxed text-white/75">
+          Registered under Section 12A and Section 80G of the Income Tax Act, 1961.
+          CSR Registration Number {site.csrNumber}, Ministry of Corporate Affairs. ©{" "}
+          {new Date().getFullYear()} Nikhaar Foundation.
+        </p>
       </Container>
+      <p
+        aria-hidden="true"
+        lang="hi"
+        className="mt-[0.12em] -mb-[0.47em] text-center font-deva text-[clamp(9rem,34vw,34rem)] leading-[1.45] font-extrabold text-wall select-none"
+      >
+        निखार
+      </p>
     </footer>
   );
 }

@@ -1,22 +1,24 @@
 import type { Metadata } from "next";
-import { Inter, Newsreader } from "next/font/google";
+import { Anek_Devanagari, Anek_Latin } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { site } from "@/lib/site";
 import { JsonLd, keywords, organizationLd, websiteLd } from "@/lib/seo";
 
-const inter = Inter({
-  variable: "--font-inter",
+const anek = Anek_Latin({
+  variable: "--font-anek",
   subsets: ["latin"],
+  axes: ["wdth"],
   display: "swap",
 });
 
-const newsreader = Newsreader({
-  variable: "--font-newsreader",
-  subsets: ["latin"],
+const anekDeva = Anek_Devanagari({
+  variable: "--font-anek-deva",
+  subsets: ["devanagari"],
+  weight: "800",
   display: "swap",
-  weight: ["300", "400", "500"],
+  preload: false,
 });
 
 const defaultTitle = `${site.name} | 80G and CSR-1 registered NGO in Delhi`;
@@ -90,12 +92,12 @@ export default function RootLayout({
   return (
     <html
       lang="en-IN"
-      className={`${inter.variable} ${newsreader.variable} h-full antialiased`}
+      className={`${anek.variable} ${anekDeva.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-6 focus:top-6 focus:z-[60] focus:rounded-full focus:bg-teal focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-white"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-6 focus:top-6 focus:z-[60] focus:rounded-full focus:bg-pump focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-white"
         >
           Skip to content
         </a>

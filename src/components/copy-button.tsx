@@ -28,7 +28,7 @@ export function CopyButton({
       type="button"
       onClick={onCopy}
       aria-label={copied ? "Copied" : `${label} ${value}`}
-      className={`inline-flex items-center gap-2 rounded-full bg-teal/10 px-3 py-1.5 text-xs font-semibold text-teal transition-colors hover:bg-teal/15 ${className}`}
+      className={`inline-flex items-center gap-2 min-h-10 rounded-md bg-white px-3.5 text-base font-semibold text-ink ring-2 ring-inset ring-ink transition-colors hover:bg-ink hover:text-white ${className}`}
     >
       <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" className="h-3.5 w-3.5">
         {copied ? (

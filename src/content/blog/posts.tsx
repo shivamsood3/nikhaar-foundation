@@ -203,9 +203,9 @@ const Csr1ExplainedArticle = () => (
     <h2>The Section 135 rule, in one line</h2>
     <p>
       An Indian company meeting any one of three thresholds in the immediately
-      preceding financial year — a net worth of five hundred crore rupees or
+      preceding financial year (a net worth of five hundred crore rupees or
       more, a turnover of one thousand crore rupees or more, or a net profit
-      of five crore rupees or more — must spend at least two per cent of its
+      of five crore rupees or more) must spend at least two per cent of its
       average net profits from the last three years on CSR activities. The
       unspent portion generally has to be transferred to an unspent CSR
       account or, in some cases, to a Schedule VII fund.

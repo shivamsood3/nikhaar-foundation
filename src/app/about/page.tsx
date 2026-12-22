@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import { Arrow, Button, Container, Eyebrow, PageHero, SectionHeading } from "@/components/ui";
+import { Photo } from "@/components/photo";
+import { Registrations } from "@/components/registrations";
+import { Arrow, Button, Container, PageHero } from "@/components/ui";
 import { compliance, site } from "@/lib/site";
 import { breadcrumbLd, JsonLd, pageMeta } from "@/lib/seo";
 
@@ -25,20 +26,20 @@ const founderPersonLd = {
 
 const principles = [
   {
-    title: "Go where it is unfashionable",
-    body: "The settlements we work in are not on anybody’s tour. They do not generate headlines. That is precisely why the basics there have gone unaddressed for so long, and why a modest amount of money goes further than it would almost anywhere else.",
+    title: "Go where the basics are missing",
+    body: "Water, clean air and children’s welfare are the things a community can least afford to go without, so that is where we work.",
   },
   {
-    title: "Fix the thing, then leave it with people",
-    body: "The water pump at Indira Gandhi Camp belongs to the residents, not to us. We are not interested in building a permanent presence that a community depends on. We are interested in the community not needing us.",
+    title: "Fix the thing, then hand it over",
+    body: "The pump at Indira Gandhi Camp was a gift to the people who live there.",
   },
   {
     title: "Consistency over spectacle",
-    body: "A single large gesture photographs well and changes little. Turning up repeatedly for the same children in the same lane is harder, less visible, and the only thing that works.",
+    body: "Small, consistent effort changes more than big, occasional gestures.",
   },
   {
     title: "Say what actually happened",
-    body: "We report what we did, where, and for how many people. We do not inflate numbers, and we do not claim credit for outcomes we did not produce.",
+    body: "We report what we did, where, and for roughly how many people, and leave out what we did not measure.",
   },
 ];
 
@@ -47,150 +48,110 @@ export default function AboutPage() {
     <>
       <PageHero
         eyebrow="About us"
-        title="A small foundation, working close to the ground in Delhi."
-        lead="Nikhaar Foundation exists to address the things a community can least afford to go without: water, clean air, and its children. We do that in specific neighbourhoods, with specific people, and we stay long enough to matter."
+        title="A small foundation, close to the ground in Delhi."
+        lead="We work on water conservation, clean air, and the education and welfare of children."
       />
 
-      {/* Story */}
-      <section className="border-b border-line">
-        <Container className="py-20 lg:py-28">
-          <div className="grid gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
-            <div>
-              <Eyebrow>Our story</Eyebrow>
-              <h2 className="display mt-5 text-3xl sm:text-4xl">
-                Nikhaar means to emerge, to come into your own.
-              </h2>
-              <div className="mt-7 space-y-5 text-lg leading-relaxed text-ink-soft">
-                <p>
-                  That is close to what we are trying to do. Not to rescue anybody,
-                  and not to arrive with a plan drawn up somewhere far away, but to
-                  remove the specific obstacles that keep a family or a child from
-                  becoming what they were already capable of becoming.
-                </p>
-                <p>
-                  In practice that has looked like a water pump in a settlement that
-                  had been queuing for tankers, a painting competition that gave
-                  children a stage, a Diwali campaign that asked a whole neighbourhood
-                  to reconsider a habit, and a lot of unremarkable hours spent
-                  clearing rubbish and talking to residents.
-                </p>
-                <p>
-                  We are not a large organisation, and we do not pretend to be. What
-                  we offer a funder is the opposite of scale: a short distance between
-                  the money and the ground, and a clear account of what happened in
-                  between.
-                </p>
-              </div>
-            </div>
+      <Photo
+        src="/images/childrens-welfare.webp"
+        alt="Around thirty children from the community with the Nikhaar team on a park lawn"
+        className="aspect-[4/3] lg:aspect-[2/1]"
+        position="center 22%"
+        priority
+      />
 
-            <div className="space-y-6">
-              <div className="relative aspect-4/3 overflow-hidden rounded-2xl bg-sand-deep">
-                <Image
-                  src="/images/childrens-welfare.jpg"
-                  alt="Children at a Nikhaar Foundation education and welfare drive"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 45vw"
-                  className="object-cover"
-                />
-              </div>
-              <div className="rounded-2xl bg-teal-light p-8">
-                <p className="display text-2xl leading-snug text-teal-deep">
-                  &ldquo;We work on the things a community can least afford to go
-                  without: water, clean air, and its children.&rdquo;
-                </p>
-              </div>
-            </div>
+      <section>
+        <Container className="grid gap-x-16 gap-y-8 py-16 lg:grid-cols-12 lg:py-28">
+          <div className="lg:col-span-5">
+            <p lang="hi" className="font-deva text-[4.5rem] leading-tight text-pump lg:text-[7rem]">
+              निखार
+            </p>
+            <h2 className="display text-[1.75rem] lg:text-[2.25rem]">
+              Nikhaar: a glow, a coming into bloom.
+            </h2>
+          </div>
+          <div className="space-y-6 text-xl leading-relaxed text-ink-soft lg:col-span-7 lg:pt-6">
+            <p className="text-ink">
+              The name is close to what we are trying to do: clear the obstacles that
+              keep a family or a child from what they are already capable of.
+            </p>
+            <p>
+              So far that has meant a water pump for a settlement, a painting
+              competition that gave children a stage, a Diwali campaign that asked a
+              neighbourhood to rethink a habit, and drives to clear litter from shared
+              streets.
+            </p>
+            <p>
+              We are not a large organisation. What we offer a funder is a short
+              distance between the money and the ground.
+            </p>
           </div>
         </Container>
       </section>
 
-      {/* Principles */}
-      <section className="border-b border-line bg-white">
-        <Container className="py-20 lg:py-28">
-          <SectionHeading
-            eyebrow="How we work"
-            title="Four principles we hold to, including when they cost us attention."
-          />
-          <div className="mt-16 grid gap-x-12 gap-y-12 md:grid-cols-2">
-            {principles.map((p, i) => (
-              <div key={p.title} className="flex gap-6">
-                <span className="display shrink-0 text-2xl text-ochre">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <div>
-                  <h3 className="text-lg font-semibold text-ink">{p.title}</h3>
-                  <p className="mt-3 leading-relaxed text-ink-soft">{p.body}</p>
-                </div>
+      <section className="bg-pump text-white">
+        <Container className="py-16 lg:py-28">
+          <h2 className="display text-[2.25rem] lg:text-[3.5rem]">How we work</h2>
+          <div className="mt-12 grid gap-x-16 gap-y-12 md:grid-cols-2 lg:mt-16">
+            {principles.map((p) => (
+              <div key={p.title}>
+                <h3 className="display text-[1.625rem] text-wall">{p.title}</h3>
+                <p className="mt-3 max-w-md text-lg leading-relaxed text-white/90">
+                  {p.body}
+                </p>
               </div>
             ))}
           </div>
         </Container>
       </section>
 
-      {/* Leadership */}
-      <section className="border-b border-line">
-        <Container className="py-20 lg:py-28">
-          <div className="grid gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
-            <SectionHeading
-              eyebrow="Leadership"
-              title="Who runs the foundation."
-            />
-            <div>
-              <div className="rounded-2xl bg-white p-8 ring-1 ring-line lg:p-10">
-                <h3 className="display text-2xl">Shivam Sood</h3>
-                <p className="eyebrow mt-2 text-ink-muted">Founder</p>
-                <p className="mt-6 leading-relaxed text-ink-soft">
-                  Shivam founded Nikhaar Foundation to put a structure around work he
-                  was already doing in Delhi’s settlements. He writes and speaks
-                  publicly about business, money, and the things numbers leave out,
-                  and he brings that same insistence on specifics to the foundation:
-                  named neighbourhoods, counted beneficiaries, and no claims that
-                  cannot be checked.
-                </p>
-                <p className="mt-5 leading-relaxed text-ink-soft">
-                  He is directly reachable for anyone considering funding the work.
-                </p>
-                <div className="mt-8">
-                  <Button href="/contact" variant="secondary">
-                    Get in touch <Arrow />
-                  </Button>
-                </div>
-              </div>
-            </div>
+      <section className="grid lg:grid-cols-2">
+        <Photo
+          src="/images/water-pump-community.webp"
+          alt="Shivam Sood, founder, with residents of Indira Gandhi Camp"
+          className="aspect-square lg:aspect-auto lg:min-h-[40rem]"
+          position="center 20%"
+        />
+        <div className="flex flex-col justify-center px-5 py-14 sm:px-8 lg:max-w-[41rem] lg:px-16 lg:py-20">
+          <h2 className="display text-[2.25rem] lg:text-[3.25rem]">Shivam Sood</h2>
+          <p className="mt-2 text-lg font-semibold text-pump">Founder</p>
+          <p className="mt-6 text-lg leading-relaxed text-ink-soft">
+            Shivam founded Nikhaar Foundation and writes and speaks about business,
+            money, and what the numbers don’t tell you. If you are thinking of funding
+            the work, you can reach him directly.
+          </p>
+          <div className="mt-8">
+            <Button href="/contact">
+              Get in touch <Arrow />
+            </Button>
           </div>
-        </Container>
+        </div>
       </section>
 
-      {/* Compliance */}
-      <section id="compliance" className="bg-teal-deep text-white">
-        <Container className="py-20 lg:py-28">
-          <div className="grid gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
-            <SectionHeading
-              eyebrow="Governance"
-              tone="light"
-              title="Registered, compliant, and straightforward to fund."
-              lead="Every registration a serious Indian donor or CSR team looks for is in place."
-            />
-            <div className="space-y-8">
-              {compliance.map((c) => (
-                <div key={c.label} className="border-t border-white/15 pt-6">
-                  <h3 className="text-base font-semibold text-white">{c.label}</h3>
-                  <p className="mt-2.5 leading-relaxed text-white/65">{c.detail}</p>
-                </div>
-              ))}
-              <p className="text-sm leading-relaxed text-white/45">
-                Copies of our registration certificates, PAN, and audited accounts are
-                available on request. Write to{" "}
-                <a
-                  href={`mailto:${site.email}`}
-                  className="underline underline-offset-4 hover:text-white"
-                >
-                  {site.email}
-                </a>
-                .
-              </p>
-            </div>
+      <section id="compliance" className="scroll-mt-20 bg-plaster">
+        <Container className="py-16 lg:py-28">
+          <h2 className="display text-[2.25rem] lg:text-[3.5rem]">Registrations</h2>
+          <div className="mt-10">
+            <Registrations />
           </div>
+          <div className="mt-10 grid gap-x-12 gap-y-8 lg:mt-14 lg:grid-cols-3">
+            {compliance.map((c) => (
+              <div key={c.label}>
+                <h3 className="text-xl font-semibold">{c.label}</h3>
+                <p className="mt-2 leading-relaxed text-ink-soft">{c.detail}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-10 text-lg">
+            For copies of our certificates, write to{" "}
+            <a
+              href={`mailto:${site.email}`}
+              className="font-medium text-pump underline decoration-wall decoration-2 underline-offset-4"
+            >
+              {site.email}
+            </a>
+            .
+          </p>
         </Container>
       </section>
 

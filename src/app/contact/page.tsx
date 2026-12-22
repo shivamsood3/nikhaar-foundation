@@ -44,13 +44,13 @@ export default function ContactPage() {
       />
 
       <section className="border-b border-line bg-white">
-        <Container className="py-20 lg:py-28">
+        <Container className="py-16 lg:py-24">
           <div className="grid gap-14 lg:grid-cols-[0.95fr_1.05fr] lg:gap-20">
             <div>
               <Eyebrow>Reach us</Eyebrow>
               <a
                 href={`mailto:${site.email}`}
-                className="display mt-5 block text-2xl text-ink underline decoration-line underline-offset-8 transition-colors hover:text-teal sm:text-3xl"
+                className="display mt-5 block text-2xl text-ink underline decoration-line underline-offset-8 transition-colors hover:text-pump sm:text-3xl"
               >
                 {site.email}
               </a>
@@ -65,12 +65,12 @@ export default function ContactPage() {
                   href={site.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-4 rounded-xl bg-sand p-5 ring-1 ring-line transition-colors hover:bg-sand-deep"
+                  className="flex items-center gap-4 rounded-md bg-plaster p-5 ring-1 ring-line transition-colors hover:bg-plaster-deep"
                 >
                   <svg
                     viewBox="0 0 24 24"
                     aria-hidden="true"
-                    className="h-6 w-6 shrink-0 text-teal"
+                    className="h-6 w-6 shrink-0 text-pump"
                     fill="none"
                     stroke="currentColor"
                     strokeWidth="1.5"
@@ -80,18 +80,18 @@ export default function ContactPage() {
                     <circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none" />
                   </svg>
                   <span>
-                    <span className="block text-sm font-semibold text-ink">
+                    <span className="block text-base font-semibold text-ink">
                       Instagram
                     </span>
-                    <span className="block text-sm text-ink-muted">
+                    <span className="block text-base text-ink-muted">
                       {site.instagramHandle}
                     </span>
                   </span>
                 </a>
 
-                <div className="rounded-xl bg-sand p-5 ring-1 ring-line">
-                  <p className="text-sm font-semibold text-ink">Registered status</p>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+                <div className="rounded-md bg-plaster p-5 ring-1 ring-line">
+                  <p className="text-base font-semibold text-ink">Registered status</p>
+                  <p className="mt-2 text-base leading-relaxed text-ink-muted">
                     Registered under Section 12A and Section 80G of the Income Tax
                     Act, 1961. CSR Registration Number {site.csrNumber}, Ministry of
                     Corporate Affairs.
@@ -107,7 +107,7 @@ export default function ContactPage() {
                   <a
                     key={route.label}
                     href={`mailto:${site.email}?subject=${encodeURIComponent(route.subject)}`}
-                    className="group flex items-start justify-between gap-6 py-6 transition-colors hover:bg-sand/60"
+                    className="group flex items-start justify-between gap-6 py-6 transition-colors hover:bg-plaster/60"
                   >
                     <span>
                       <span className="block text-lg font-medium text-ink">
@@ -117,7 +117,7 @@ export default function ContactPage() {
                         {route.body}
                       </span>
                     </span>
-                    <span className="mt-2 shrink-0 text-teal transition-transform duration-200 group-hover:translate-x-1">
+                    <span className="mt-2 shrink-0 text-pump transition-transform duration-200 group-hover:translate-x-1">
                       <svg viewBox="0 0 16 16" fill="none" className="h-4 w-4">
                         <path
                           d="M3 8h10m0 0-4-4m4 4-4 4"

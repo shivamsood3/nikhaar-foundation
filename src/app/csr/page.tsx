@@ -8,6 +8,7 @@ import {
   PageHero,
   SectionHeading,
 } from "@/components/ui";
+import { Registrations } from "@/components/registrations";
 import { breadcrumbLd, faqLd, JsonLd, pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 
@@ -74,22 +75,22 @@ const documentation = [
 
 const process = [
   {
-    step: "01",
+    step: "1",
     head: "Introduction call",
     body: "A 30 minute conversation about your CSR focus, budget cycle, and reporting expectations. We come back with two or three scoped project options in the areas that best fit your Schedule VII commitments.",
   },
   {
-    step: "02",
+    step: "2",
     head: "Project selection and MoU",
     body: "You pick a project. We share a costed proposal, timeline, and beneficiary estimate. Once your CSR committee signs off, we execute an MoU and share every statutory document your finance team needs.",
   },
   {
-    step: "03",
+    step: "3",
     head: "Implementation",
     body: "We deliver the work on the ground in Delhi, share progress photographs from the actual drives and installations, and are available for site visits by your CSR team.",
   },
   {
-    step: "04",
+    step: "4",
     head: "Utilisation report",
     body: "A written utilisation report at the end of the project, in the format your Company Secretary needs for the Annual Report on CSR, along with photographs and beneficiary numbers.",
   },
@@ -193,40 +194,24 @@ export default function CsrPage() {
         lead={`Nikhaar Foundation is CSR-1 registered with the Ministry of Corporate Affairs under ${site.csrNumber}. Your company's mandated CSR spending under Section 135 of the Companies Act, 2013 can be routed to our water, clean air, and children's welfare programmes.`}
       />
 
-      {/* Trust strip */}
-      <section className="border-b border-line bg-white">
-        <Container className="py-12 lg:py-14">
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              { k: "CSR-1", v: site.csrNumber, l: "Ministry of Corporate Affairs" },
-              { k: "PAN", v: site.pan, l: "Income Tax Department" },
-              { k: "80G URN", v: site.urn80g, l: "16 digit unique registration number" },
-              { k: "12A", v: "Registered", l: "Section 12A of the Income Tax Act, 1961" },
-            ].map((c) => (
-              <div key={c.k} className="border-l-2 border-ochre pl-4">
-                <p className="eyebrow text-ink-muted">{c.k}</p>
-                <p className="mt-2 font-mono text-lg text-ink">{c.v}</p>
-                <p className="mt-1 text-xs leading-relaxed text-ink-muted">{c.l}</p>
-              </div>
-            ))}
-          </div>
+      <section>
+        <Container className="pt-12 lg:pt-16">
+          <Registrations />
         </Container>
       </section>
 
       {/* Why Nikhaar for CSR */}
       <section className="border-b border-line">
-        <Container className="py-20 lg:py-28">
+        <Container className="py-16 lg:py-24">
           <SectionHeading
             eyebrow="Why partner with Nikhaar for CSR"
             title="A short distance between your CSR spending and the ground it changes."
-            lead="Most CSR spending in India moves through large intermediaries and lands in aggregated reports. Ours does not. You will know the settlement, the intervention, and the number of people it served."
+            lead="You will know the settlement, what was done there, and roughly how many people it serves."
           />
           <div className="mt-16 grid gap-x-12 gap-y-12 md:grid-cols-2">
-            {whyNikhaar.map((item, i) => (
+            {whyNikhaar.map((item) => (
               <div key={item.title} className="flex gap-6">
-                <span className="display shrink-0 text-2xl text-ochre">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
+                
                 <div>
                   <h3 className="text-lg font-semibold text-ink">{item.title}</h3>
                   <p className="mt-3 leading-relaxed text-ink-soft">{item.body}</p>
@@ -239,11 +224,11 @@ export default function CsrPage() {
 
       {/* Schedule VII fit */}
       <section className="border-b border-line bg-white">
-        <Container className="py-20 lg:py-28">
+        <Container className="py-16 lg:py-24">
           <SectionHeading
             eyebrow="Schedule VII fit"
             title="How our work maps to the Schedule VII activities your CSR policy covers."
-            lead="Every project we deliver can be attributed cleanly to one of these Schedule VII clauses, so your Company Secretary can slot the spending into the Annual Report on CSR without ambiguity."
+            lead="Your CSR committee makes the final call on attribution. These are the clauses we see our work falling under."
           />
           <div className="mt-14 space-y-10">
             {scheduleVii.map((s) => (
@@ -251,7 +236,7 @@ export default function CsrPage() {
                 key={s.clause}
                 className="grid gap-6 border-t border-line pt-6 lg:grid-cols-[220px_1fr_1.15fr]"
               >
-                <p className="eyebrow text-teal">{s.clause}</p>
+                <p className="eyebrow text-pump">{s.clause}</p>
                 <p className="text-base font-semibold text-ink">{s.label}</p>
                 <p className="leading-relaxed text-ink-soft">{s.match}</p>
               </div>
@@ -262,7 +247,7 @@ export default function CsrPage() {
 
       {/* How the partnership works */}
       <section className="border-b border-line">
-        <Container className="py-20 lg:py-28">
+        <Container className="py-16 lg:py-24">
           <SectionHeading
             eyebrow="How the partnership works"
             title="Four steps, from first call to the utilisation report your board sees."
@@ -271,11 +256,11 @@ export default function CsrPage() {
             {process.map((p) => (
               <div
                 key={p.step}
-                className="flex flex-col rounded-2xl bg-white p-7 ring-1 ring-line"
+                className="flex flex-col border-t-4 border-wall pt-5"
               >
-                <p className="display text-3xl text-teal">{p.step}</p>
+                <p className="display text-3xl text-pump">{p.step}</p>
                 <h3 className="mt-4 text-base font-semibold text-ink">{p.head}</h3>
-                <p className="mt-3 flex-1 text-sm leading-relaxed text-ink-soft">
+                <p className="mt-3 flex-1 text-base leading-relaxed text-ink-soft">
                   {p.body}
                 </p>
               </div>
@@ -285,8 +270,8 @@ export default function CsrPage() {
       </section>
 
       {/* Documentation pack */}
-      <section className="border-b border-line bg-teal-deep text-white">
-        <Container className="py-20 lg:py-28">
+      <section className="border-b border-line bg-well text-white">
+        <Container className="py-16 lg:py-24">
           <div className="grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
             <SectionHeading
               eyebrow="For your CSR committee"
@@ -294,12 +279,12 @@ export default function CsrPage() {
               title="The documentation pack we send on request."
               lead="Every certificate, registration, and template a listed company's CSR committee, Company Secretary, or finance team needs to sign off cleanly."
             />
-            <ul className="grid gap-3 text-sm sm:grid-cols-2">
+            <ul className="grid gap-3 text-base sm:grid-cols-2">
               {documentation.map((d) => (
                 <li key={d} className="flex gap-3 border-t border-white/15 pt-4">
                   <svg
                     viewBox="0 0 16 16"
-                    className="mt-1 h-4 w-4 shrink-0 text-teal-light"
+                    className="mt-1 h-4 w-4 shrink-0 text-mist"
                     fill="none"
                   >
                     <path
@@ -320,25 +305,25 @@ export default function CsrPage() {
 
       {/* Featured project */}
       <section className="border-b border-line">
-        <Container className="py-20 lg:py-28">
+        <Container className="py-16 lg:py-24">
           <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
-            <div className="relative aspect-4/3 overflow-hidden rounded-2xl bg-sand-deep">
+            <div className="relative aspect-4/3 overflow-hidden bg-plaster-deep">
               <Image
-                src="/images/water-pump-community.jpg"
+                src="/images/water-pump-community.webp"
                 alt="Residents of Indira Gandhi Camp, Kasturba Nagar, standing beside the community water pump funded and installed by Nikhaar Foundation"
                 fill
                 sizes="(max-width: 1024px) 100vw, 45vw"
-                className="object-cover"
+                className="object-cover object-[center_15%]"
               />
             </div>
             <div>
               <Eyebrow>A CSR-fundable case study</Eyebrow>
-              <h2 className="display mt-5 text-3xl sm:text-4xl">
+              <h2 className="display mt-5 text-[2rem] lg:text-[2.75rem]">
                 A community water pump for 3,000 people, in one clean line item.
               </h2>
               <div className="mt-7 space-y-5 leading-relaxed text-ink-soft">
                 <p>
-                  A recent example of the kind of project we can execute against a
+                  An example of the kind of project we can execute against a
                   scoped CSR budget: a community water pump funded, installed, and
                   handed over to residents of Indira Gandhi Camp in Kasturba Nagar,
                   giving around 3,000 people water at their doorstep.
@@ -362,7 +347,7 @@ export default function CsrPage() {
 
       {/* FAQs */}
       <section className="border-b border-line bg-white">
-        <Container className="py-20 lg:py-28">
+        <Container className="py-16 lg:py-24">
           <SectionHeading
             eyebrow="Frequently asked"
             title="What CSR heads and Company Secretaries ask before we sign an MoU."
@@ -373,7 +358,7 @@ export default function CsrPage() {
                 <summary className="flex cursor-pointer list-none items-start justify-between gap-6 text-lg font-medium text-ink marker:content-['']">
                   {f.q}
                   <span
-                    className="mt-1.5 shrink-0 text-teal transition-transform duration-200 group-open:rotate-45"
+                    className="mt-1.5 shrink-0 text-pump transition-transform duration-200 group-open:rotate-45"
                     aria-hidden
                   >
                     <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none">
@@ -394,13 +379,13 @@ export default function CsrPage() {
       </section>
 
       {/* CTA */}
-      <section className="bg-sand-deep">
+      <section className="bg-wall">
         <Container className="py-20 lg:py-24">
           <div className="mx-auto max-w-3xl text-center">
-            <h2 className="display text-3xl sm:text-4xl lg:text-5xl">
+            <h2 className="display text-[2rem] lg:text-[2.75rem] lg:text-5xl">
               Talk to us about your CSR cycle.
             </h2>
-            <p className="mt-6 text-lg leading-relaxed text-ink-soft">
+            <p className="mt-6 text-lg leading-relaxed">
               Tell us the Schedule VII focus and the budget you are working with,
               and we will come back with two or three scoped project options and
               the full statutory pack for your CSR committee.

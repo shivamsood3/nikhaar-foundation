@@ -1,11 +1,18 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
 export const alt =
-  "Nikhaar Foundation. Water conservation, clean air, and children's welfare in Delhi. 12A, 80G and CSR-1 registered.";
+  "Nikhaar Foundation. Water should come to her. A stencil on a yellow wall of a girl carrying a bucket.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default async function Image() {
+export default async function OpengraphImage() {
+  const [font, wall] = await Promise.all([
+    readFile(join(process.cwd(), "assets/AnekLatin-Bold.ttf")),
+    readFile(join(process.cwd(), "assets/og-wall.jpg"), "base64"),
+  ]);
+
   return new ImageResponse(
     (
       <div
@@ -13,103 +20,36 @@ export default async function Image() {
           width: "100%",
           height: "100%",
           display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          padding: "72px 84px",
-          background:
-            "linear-gradient(135deg, #08403b 0%, #0d5c55 55%, #0f6a62 100%)",
-          color: "#ffffff",
-          fontFamily: "sans-serif",
+          background: "#f6c42c",
+          color: "#14231b",
+          fontFamily: "Anek",
         }}
       >
-        {/* Header */}
-        <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-          <div
-            style={{
-              width: 56,
-              height: 56,
-              borderRadius: 999,
-              background: "rgba(255,255,255,0.14)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontSize: 30,
-            }}
-          >
-            💧
+        <img
+          alt=""
+          src={`data:image/jpeg;base64,${wall}`}
+          height={630}
+          style={{ position: "absolute", right: 0, top: 0 }}
+        />
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "space-between",
+            padding: "56px 60px",
+            width: 640,
+          }}
+        >
+          <div style={{ fontSize: 36, letterSpacing: -1 }}>Nikhaar Foundation</div>
+          <div style={{ fontSize: 104, lineHeight: 0.95, letterSpacing: -4 }}>
+            Water should come to her.
           </div>
-          <div style={{ display: "flex", flexDirection: "column", lineHeight: 1 }}>
-            <div style={{ fontSize: 30, fontWeight: 600, letterSpacing: -0.5 }}>
-              Nikhaar Foundation
-            </div>
-            <div
-              style={{
-                marginTop: 8,
-                fontSize: 14,
-                letterSpacing: 4,
-                textTransform: "uppercase",
-                color: "rgba(255,255,255,0.6)",
-              }}
-            >
-              Delhi, India · Registered NGO
-            </div>
-          </div>
-        </div>
-
-        {/* Headline */}
-        <div style={{ display: "flex", flexDirection: "column" }}>
-          <div
-            style={{
-              fontSize: 68,
-              fontWeight: 500,
-              lineHeight: 1.05,
-              letterSpacing: -1.2,
-              maxWidth: 980,
-            }}
-          >
-            Water, clean air, and children.
-          </div>
-          <div
-            style={{
-              marginTop: 24,
-              fontSize: 30,
-              lineHeight: 1.35,
-              color: "rgba(255,255,255,0.78)",
-              maxWidth: 900,
-            }}
-          >
-            A high impact NGO in Delhi, working close to the ground on the
-            problems a community can least afford to go without.
-          </div>
-        </div>
-
-        {/* Footer badges */}
-        <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-          {["12A registered", "80G tax deductible", "CSR-1 · CSR00107287"].map(
-            (chip) => (
-              <div
-                key={chip}
-                style={{
-                  padding: "12px 22px",
-                  borderRadius: 999,
-                  background: "rgba(255,255,255,0.12)",
-                  border: "1px solid rgba(255,255,255,0.24)",
-                  fontSize: 20,
-                  fontWeight: 600,
-                  letterSpacing: 0.2,
-                }}
-              >
-                {chip}
-              </div>
-            ),
-          )}
-          <div style={{ flex: 1 }} />
-          <div style={{ fontSize: 20, color: "rgba(255,255,255,0.6)" }}>
-            nikhaarfoundation.org
+          <div style={{ fontSize: 28, lineHeight: 1.3 }}>
+            Delhi. 80G and CSR-1 registered.
           </div>
         </div>
       </div>
     ),
-    { ...size },
+    { ...size, fonts: [{ name: "Anek", data: font, weight: 700, style: "normal" }] },
   );
 }

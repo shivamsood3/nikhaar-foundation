@@ -70,19 +70,20 @@ export default async function BlogPostPage(props: PageProps<"/blog/[slug]">) {
         eyebrow={`${post.category} · ${dateLabel} · ${post.readingTime}`}
         title={post.title}
         lead={post.excerpt}
+        size="article"
       />
 
       <section className="border-b border-line bg-white">
         <Container className="py-20 lg:py-24">
-          <article className="mx-auto max-w-2xl">
+          <article className="max-w-3xl lg:ml-[16.666%]">
             {post.keyTakeaways?.length ? (
-              <aside className="mb-14 rounded-2xl bg-sand p-8 ring-1 ring-line">
-                <p className="eyebrow text-teal">Key takeaways</p>
+              <aside className="mb-14 max-w-2xl bg-wall-pale p-7 lg:p-9">
+                <p className="eyebrow text-pump">Key takeaways</p>
                 <ul className="mt-5 space-y-3 text-base leading-relaxed text-ink">
                   {post.keyTakeaways.map((k) => (
                     <li key={k} className="flex gap-3">
                       <span
-                        className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-ochre"
+                        className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-wall"
                         aria-hidden
                       />
                       <span>{k}</span>
@@ -101,12 +102,12 @@ export default async function BlogPostPage(props: PageProps<"/blog/[slug]">) {
                 aria-labelledby="post-faqs"
                 className="mt-16 border-t border-line pt-12"
               >
-                <p className="eyebrow text-teal">Frequently asked</p>
+                <p className="eyebrow text-pump">Frequently asked</p>
                 <h2
                   id="post-faqs"
                   className="display mt-3 text-2xl text-ink sm:text-3xl"
                 >
-                  Answers to the questions this article gets asked.
+                  Common questions
                 </h2>
                 <div className="mt-8 divide-y divide-line border-y border-line">
                   {post.faqs.map((f) => (
@@ -114,7 +115,7 @@ export default async function BlogPostPage(props: PageProps<"/blog/[slug]">) {
                       <summary className="flex cursor-pointer list-none items-start justify-between gap-6 text-base font-medium text-ink marker:content-['']">
                         {f.q}
                         <span
-                          className="mt-1.5 shrink-0 text-teal transition-transform duration-200 group-open:rotate-45"
+                          className="mt-1.5 shrink-0 text-pump transition-transform duration-200 group-open:rotate-45"
                           aria-hidden
                         >
                           <svg
@@ -150,13 +151,13 @@ export default async function BlogPostPage(props: PageProps<"/blog/[slug]">) {
                 <Link
                   key={r.slug}
                   href={`/blog/${r.slug}`}
-                  className="group block rounded-2xl bg-white p-8 ring-1 ring-line transition-shadow hover:shadow-[0_18px_40px_-24px_rgba(14,26,25,0.35)]"
+                  className="group block border-t-2 border-ink pt-6"
                 >
-                  <p className="eyebrow text-teal">{r.category}</p>
-                  <h3 className="display mt-3 text-xl text-ink transition-colors group-hover:text-teal">
+                  <p className="eyebrow text-pump">{r.category}</p>
+                  <h3 className="display mt-3 text-xl text-ink transition-colors group-hover:text-pump">
                     {r.title}
                   </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-ink-soft">
+                  <p className="mt-3 text-base leading-relaxed text-ink-soft">
                     {r.excerpt}
                   </p>
                 </Link>
